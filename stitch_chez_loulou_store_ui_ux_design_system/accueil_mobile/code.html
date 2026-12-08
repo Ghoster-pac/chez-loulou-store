@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chez LouLou — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'vert-profond': '#254B43',
+        'rose-loulou': '#E86B83',
+        'violet-loulou': '#8B5CF6',
+        'or-loulou': '#F4B942',
+        'creme-loulou': '#FFF4E8',
+        'success': '#1B6B4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4E3',
+        'on-success-container': '#0B3B27',
+        'warning': '#8A5300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#3D2200',
+        'light-primary': '#254B43',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2EBE0',
+        'light-on-primary-container': '#0E372F',
+        'light-secondary': '#A43750',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9DD',
+        'light-on-secondary-container': '#660224',
+        'light-tertiary': '#5516BE',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E9DDFF',
+        'light-on-tertiary-container': '#23005C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#FFF4E8',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#FFF4E8',
+        'light-surface-dim': '#EBE1D5',
+        'light-surface-bright': '#FFF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAEFE3',
+        'light-surface-container': '#F5E8DA',
+        'light-surface-container-high': '#EBE1D5',
+        'light-surface-container-highest': '#E2D7CA',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#DCE4E1',
+        'light-on-surface-variant': '#414846',
+        'light-outline': '#717976',
+        'light-outline-variant': '#C0C8C5',
+        'light-inverse-surface': '#254B43',
+        'light-inverse-on-surface': '#FFF4E8',
+        'light-inverse-primary': '#A6CFC4',
+        'dark-primary': '#A6CFC4',
+        'dark-on-primary': '#0E372F',
+        'dark-primary-container': '#254B43',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB2BD',
+        'dark-on-secondary': '#660224',
+        'dark-secondary-container': '#851F39',
+        'dark-on-secondary-container': '#FFD9DD',
+        'dark-tertiary': '#D0BCFF',
+        'dark-on-tertiary': '#23005C',
+        'dark-tertiary-container': '#5516BE',
+        'dark-on-tertiary-container': '#E9DDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121716',
+        'dark-on-background': '#F1EFEA',
+        'dark-surface': '#121716',
+        'dark-surface-dim': '#0E1211',
+        'dark-surface-bright': '#2A3230',
+        'dark-surface-container-lowest': '#0C100F',
+        'dark-surface-container-low': '#181E1C',
+        'dark-surface-container': '#1E2624',
+        'dark-surface-container-high': '#27312E',
+        'dark-surface-container-highest': '#323D3A',
+        'dark-on-surface': '#F1EFEA',
+        'dark-surface-variant': '#414846',
+        'dark-on-surface-variant': '#C0C8C5',
+        'dark-outline': '#8B928F',
+        'dark-outline-variant': '#414846',
+        'dark-inverse-surface': '#FFF4E8',
+        'dark-inverse-on-surface': '#1A1C1B',
+        'dark-inverse-primary': '#254B43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Barre d'annonce mobile -->
+    <div class="bg-light-primary text-light-on-primary py-1.5 px-gutter-md text-center">
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">
+        Livraison le jour même à Abidjan · Wave &amp; OM
+      </p>
+    </div>
+
+    <!-- En-tête mobile -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <button type="button" aria-label="Ouvrir le menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="#accueil" class="flex items-center gap-gutter-xs">
+          <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-display text-title-md" aria-hidden="true">L</span>
+          <span class="font-display text-title-lg text-light-primary" data-design-text-token="title-lg">Chez LouLou</span>
+        </a>
+
+        <button type="button" aria-label="Panier (3 articles)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span id="mobile-cart-badge" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm tabular-nums">3</span>
+        </button>
+      </div>
+
+      <!-- Barre de recherche mobile -->
+      <label class="relative flex items-center">
+        <span class="sr-only">Rechercher dans la boutique</span>
+        <span class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" placeholder="Rechercher un sac, une robe, un soin..." class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low pl-10 pr-gutter-md py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+      </label>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg pt-gutter-md">
+      <!-- Pastilles catégories -->
+      <div class="px-gutter-md flex items-center gap-gutter-sm overflow-x-auto pb-1">
+        <button type="button" class="shrink-0 px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Tout</button>
+        <button type="button" class="shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Sacs</button>
+        <button type="button" class="shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Vêtements</button>
+        <button type="button" class="shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Beauté</button>
+        <button type="button" class="shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Maison</button>
+        <button type="button" class="shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Enfants</button>
+      </div>
+
+      <!-- Hero Mobile -->
+      <section class="px-gutter-md">
+        <div class="bg-light-surface-container-low rounded-lg border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="aspect-[16/10] bg-light-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGE-5CHX4_07Gmtd4mYPxz3_vedSmZ10I00RrEXgi6ova9YicteHb_8hIdixXKrFUeBjOORMjcSHJg6D9npdiEERVkVhU5THWgGQWsqXdxY4ciQ0pjdbbgEWKN5LT0aqwV3lv1CSZmpnMTctNB-dGENL0zEx68lgzIh2zNJ8hmPDpIBBb8CMWGls_VdxsKx1qrIa6_FRDAjTua1AMPygykX875JMVUuYtpLt8OwM-cshPmNcNiOAxTbEZY" alt="Nouvelle collection Chez LouLou" class="w-full h-full object-cover">
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <span class="self-start px-3 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Nouvelle saison</span>
+            <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+              L&#39;élégance du quotidien.
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Sacs, mode, beauté et maison livrés chez vous en Côte d&#39;Ivoire.
+            </p>
+            <a href="#catalogue" class="mt-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Explorer la boutique</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grille produits 2 colonnes -->
+      <section id="catalogue" class="px-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Coups de cœur</h2>
+          <a href="#voir-tout" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Tout voir</a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <article class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[4/3] bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAxle7Na5WuOh9653yZ6cEYrUuwXbsJ2BPoE0QnFAQ8fLeUYqKfZhiAQFU27ht-6pvR-pzckSjj884411kxhe6eYWhSc3JuSwt6CafPkj_jOu0W30mtlrH9fWFGJOtsSzXJ3wRmlwslfihRlRu5Zqx_O4uOj8zzRCQqDxAqh22iXEYDyOPU76PBVQdWwa7DN8LA63L-ET65zza8oM5wLfpAEDgmnDRa8OhmYaOJWA_-mWukcLkMwgt" alt="Cabas Tressé Soleil" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Nouveau</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Cabas Tressé</h3>
+                <p class="font-body text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">38 500 FCFA</p>
+              </div>
+              <button type="button" onclick="addMobile()" class="w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[4/3] bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxvJsjbIWc4ORfTojuWQtLlTl8-XWprDx4Z7QRWXk_HVj6C3WKXz0ZbGUGzzNu1Ypof913VfPKJKGUiyrrF0qcYc5aw37UyT5VASFbvbSEAFONqZBm1s6Vf80YntCbm63fmPI73HwP3tPu-bxWKyavzm6vuYWbuLDIuclLbEzWNxtITg3gj8K_oW68MufCqvBdrje0RnFWpiIoW3tk1JpQxnk6zhEoUlp2JqVgA1D8QUS1McV4deUU" alt="Robe Midi Lin Corail" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Robe Lin Corail</h3>
+                <p class="font-body text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">42 000 FCFA</p>
+              </div>
+              <button type="button" onclick="addMobile()" class="w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[4/3] bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBG9l_dU7tICF0uCLSLtALRKg9qAwx41BRdv14MVbkYskNraRoJmRRYeZ-zoY4W-IPajT25FMekPT0qRylU6sz-GFBtskXh1NA7RWTm5QKCLheHydMVuLEZqNjPWqkIBnXoNXldoM1pfjPpl5IQhgS6BAM-Qr9fg4sCI-aTVP_ZA4hxQgApXSppw9lNoeaCQXMhMD1hnKlcWc3Y5FdVVBo1UZaqV_AF-ca4VHQOt0Dbsc2rpBcfRG_6nDIYjg" alt="Élixir Éclat Karité" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Élixir Karité</h3>
+                <p class="font-body text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">19 500 FCFA</p>
+              </div>
+              <button type="button" onclick="addMobile()" class="w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[4/3] bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjfCjfCi_tlvuxhA7inrQpFwieVaw_HQr8zeRK7iKpASxVDVsxcw6GM9hJUpdEHwmq3tnTlagaHyRUqkrIb_PNK_RXa_NuzwcYN_5TuRFLRpH1LuiB7tDCu83A3s-HZRb46Md8xwFn76dsQuPAIED7hlBImZPvjcyC01GMFl8j_69r8IWfdf5kZ6vD14-HmFw-4GNgxC9RAH6Asa3CxkKQiphk4MZtMrpK295hC_uyZHiz5O0zYSPU5J2D7VV2Kw" alt="Ensemble Bébé Coton Bio" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">En stock</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Ensemble Bébé</h3>
+                <p class="font-body text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">16 000 FCFA</p>
+              </div>
+              <button type="button" onclick="addMobile()" class="w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Ajouter</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Barre de navigation inférieure mobile -->
+    <nav aria-label="Navigation mobile" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-2 grid grid-cols-5">
+      <a href="#accueil" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Accueil</span>
+      </a>
+      <a href="#categories" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">category</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Rayons</span>
+      </a>
+      <a href="#recherche" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Chercher</span>
+      </a>
+      <a href="#panier" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Panier</span>
+      </a>
+      <a href="#compte" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Compte</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    let mobileCount = 3;
+    function addMobile() {
+      mobileCount += 1;
+      const b = document.getElementById('mobile-cart-badge');
+      if (b) b.textContent = String(mobileCount);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suivi de commande — Chez LouLou</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'vert-profond': '#254B43',
+        'rose-loulou': '#E86B83',
+        'violet-loulou': '#8B5CF6',
+        'or-loulou': '#F4B942',
+        'creme-loulou': '#FFF4E8',
+        'success': '#1B6B4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4E3',
+        'on-success-container': '#0B3B27',
+        'warning': '#8A5300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#3D2200',
+        'light-primary': '#254B43',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2EBE0',
+        'light-on-primary-container': '#0E372F',
+        'light-secondary': '#A43750',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9DD',
+        'light-on-secondary-container': '#660224',
+        'light-tertiary': '#5516BE',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E9DDFF',
+        'light-on-tertiary-container': '#23005C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#FFF4E8',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#FFF4E8',
+        'light-surface-dim': '#EBE1D5',
+        'light-surface-bright': '#FFF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAEFE3',
+        'light-surface-container': '#F5E8DA',
+        'light-surface-container-high': '#EBE1D5',
+        'light-surface-container-highest': '#E2D7CA',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#DCE4E1',
+        'light-on-surface-variant': '#414846',
+        'light-outline': '#717976',
+        'light-outline-variant': '#C0C8C5',
+        'light-inverse-surface': '#254B43',
+        'light-inverse-on-surface': '#FFF4E8',
+        'light-inverse-primary': '#A6CFC4',
+        'dark-primary': '#A6CFC4',
+        'dark-on-primary': '#0E372F',
+        'dark-primary-container': '#254B43',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB2BD',
+        'dark-on-secondary': '#660224',
+        'dark-secondary-container': '#851F39',
+        'dark-on-secondary-container': '#FFD9DD',
+        'dark-tertiary': '#D0BCFF',
+        'dark-on-tertiary': '#23005C',
+        'dark-tertiary-container': '#5516BE',
+        'dark-on-tertiary-container': '#E9DDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121716',
+        'dark-on-background': '#F1EFEA',
+        'dark-surface': '#121716',
+        'dark-surface-dim': '#0E1211',
+        'dark-surface-bright': '#2A3230',
+        'dark-surface-container-lowest': '#0C100F',
+        'dark-surface-container-low': '#181E1C',
+        'dark-surface-container': '#1E2624',
+        'dark-surface-container-high': '#27312E',
+        'dark-surface-container-highest': '#323D3A',
+        'dark-on-surface': '#F1EFEA',
+        'dark-surface-variant': '#414846',
+        'dark-on-surface-variant': '#C0C8C5',
+        'dark-outline': '#8B928F',
+        'dark-outline-variant': '#414846',
+        'dark-inverse-surface': '#FFF4E8',
+        'dark-inverse-on-surface': '#1A1C1B',
+        'dark-inverse-primary': '#254B43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barre d'annonce -->
+    <div class="bg-light-primary text-light-on-primary py-2 px-page-margin">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+        <p class="font-label text-label-sm">Livraison express le jour même à Abidjan · Expédition internationale disponible</p>
+        <span class="font-mono text-mono-md px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container">CI · FCFA</span>
+      </div>
+    </div>
+
+    <!-- En-tête principal -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#accueil" class="flex items-center gap-gutter-sm shrink-0">
+            <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-display text-title-lg" aria-hidden="true">L</span>
+            <span class="font-display text-headline-md text-light-primary">Chez LouLou</span>
+          </a>
+          <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-gutter-lg">
+            <a href="#accueil" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-1">Accueil</a>
+            <a href="#catalogue" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-1">Catalogue</a>
+            <a href="#categories" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-1">Catégories</a>
+            <a href="#nouveautes" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-1">Nouveautés</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" aria-label="Mon compte client" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+          </button>
+          <button type="button" aria-label="Ouvrir le panier (3 articles)" class="relative inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span class="hidden sm:inline">Panier</span>
+            <span aria-hidden="true" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm tabular-nums">3</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl px-page-margin">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xl">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div>
+            <span class="font-mono text-mono-md text-light-primary">SUIVI #CL-2026-8492</span>
+            <h1 class="font-headline text-headline-lg text-light-on-surface mt-1">Suivi de votre livraison</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Arrivée estimée aujourd&#39;hui entre 15h00 et 17h30 à Cocody Riviera Golf.</p>
+          </div>
+          <span class="self-start md:self-auto px-4 py-1.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-lg">En cours de livraison</span>
+        </div>
+
+        <!-- Frise chronologique 4 étapes -->
+        <section class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-xl">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+              </div>
+              <h2 class="font-body text-title-md text-light-on-surface">1. Confirmée</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums">08 déc. · 09:15</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+              </div>
+              <h2 class="font-body text-title-md text-light-on-surface">2. Préparée</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums">08 déc. · 11:40</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+              </div>
+              <h2 class="font-body text-title-md text-light-primary">3. En livraison</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Livreur Moussa B. en route</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+              </div>
+              <h2 class="font-body text-title-md text-light-on-surface-variant">4. Livrée</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Remise en main propre</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Détails colis et livreur -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Articles du colis (3)</h3>
+            <div class="flex justify-between font-body text-body-md">
+              <span>1 × Cabas Tressé Soleil</span>
+              <span class="tabular-nums">38 500 FCFA</span>
+            </div>
+            <div class="flex justify-between font-body text-body-md">
+              <span>1 × Robe Midi Lin Corail</span>
+              <span class="tabular-nums">42 000 FCFA</span>
+            </div>
+            <div class="flex justify-between font-body text-body-md">
+              <span>1 × Élixir Éclat Karité</span>
+              <span class="tabular-nums">19 500 FCFA</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Contact livraison</h3>
+            <p class="font-body text-body-md text-light-on-surface">Destinataire : Aminata Koné</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Cocody Riviera Golf, Rue des Jardins, Abidjan</p>
+            <p class="font-mono text-mono-md text-light-primary tabular-nums">Coursier : +225 05 64 11 22 90</p>
+          </article>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="bg-light-primary text-light-on-primary py-section px-page-margin mt-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-display text-headline-md">Chez LouLou</span>
+        <p class="font-body text-body-md opacity-90">Boutique e-commerce multi-catégories · Abidjan &amp; International</p>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

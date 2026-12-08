@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord analytique — Chez LouLou</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'vert-profond': '#254B43',
+        'rose-loulou': '#E86B83',
+        'violet-loulou': '#8B5CF6',
+        'or-loulou': '#F4B942',
+        'creme-loulou': '#FFF4E8',
+        'success': '#1B6B4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4E3',
+        'on-success-container': '#0B3B27',
+        'warning': '#8A5300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#3D2200',
+        'light-primary': '#254B43',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2EBE0',
+        'light-on-primary-container': '#0E372F',
+        'light-secondary': '#A43750',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9DD',
+        'light-on-secondary-container': '#660224',
+        'light-tertiary': '#5516BE',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E9DDFF',
+        'light-on-tertiary-container': '#23005C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#FFF4E8',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#FFF4E8',
+        'light-surface-dim': '#EBE1D5',
+        'light-surface-bright': '#FFF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAEFE3',
+        'light-surface-container': '#F5E8DA',
+        'light-surface-container-high': '#EBE1D5',
+        'light-surface-container-highest': '#E2D7CA',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#DCE4E1',
+        'light-on-surface-variant': '#414846',
+        'light-outline': '#717976',
+        'light-outline-variant': '#C0C8C5',
+        'light-inverse-surface': '#254B43',
+        'light-inverse-on-surface': '#FFF4E8',
+        'light-inverse-primary': '#A6CFC4',
+        'dark-primary': '#A6CFC4',
+        'dark-on-primary': '#0E372F',
+        'dark-primary-container': '#254B43',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB2BD',
+        'dark-on-secondary': '#660224',
+        'dark-secondary-container': '#851F39',
+        'dark-on-secondary-container': '#FFD9DD',
+        'dark-tertiary': '#D0BCFF',
+        'dark-on-tertiary': '#23005C',
+        'dark-tertiary-container': '#5516BE',
+        'dark-on-tertiary-container': '#E9DDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121716',
+        'dark-on-background': '#F1EFEA',
+        'dark-surface': '#121716',
+        'dark-surface-dim': '#0E1211',
+        'dark-surface-bright': '#2A3230',
+        'dark-surface-container-lowest': '#0C100F',
+        'dark-surface-container-low': '#181E1C',
+        'dark-surface-container': '#1E2624',
+        'dark-surface-container-high': '#27312E',
+        'dark-surface-container-highest': '#323D3A',
+        'dark-on-surface': '#F1EFEA',
+        'dark-surface-variant': '#414846',
+        'dark-on-surface-variant': '#C0C8C5',
+        'dark-outline': '#8B928F',
+        'dark-outline-variant': '#414846',
+        'dark-inverse-surface': '#FFF4E8',
+        'dark-inverse-on-surface': '#1A1C1B',
+        'dark-inverse-primary': '#254B43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barre latérale Admin -->
+    <aside class="w-64 shrink-0 bg-light-primary text-light-on-primary min-h-[1024px] p-gutter-lg hidden lg:flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-display text-title-lg" aria-hidden="true">L</span>
+          <div>
+            <span class="font-display text-title-lg block">Chez LouLou</span>
+            <span class="font-label text-label-sm opacity-80">Administration</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navigation administration" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md opacity-90 hover:opacity-100 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Tableau de bord</span>
+          </a>
+          <a href="#produits" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md opacity-90 hover:opacity-100 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span>Produits</span>
+          </a>
+          <a href="#commandes" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md opacity-90 hover:opacity-100 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span>Commandes</span>
+          </a>
+          <a href="#stocks" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md opacity-90 hover:opacity-100 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">warehouse</span>
+            <span>Stocks</span>
+          </a>
+          <a href="#analytique" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+            <span>Analytique</span>
+          </a>
+        </nav>
+      </div>
+
+      <a href="#boutique" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md border border-light-primary-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+        <span>Voir la boutique</span>
+      </a>
+    </aside>
+
+    <!-- Zone principale -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Tableau de bord analytique</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Performance commerciale · Côte d&#39;Ivoire &amp; International</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="setAnalyticsPeriod(&#39;7j&#39;, this)" class="ana-btn px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm">7 jours</button>
+          <button type="button" onclick="setAnalyticsPeriod(&#39;30j&#39;, this)" class="ana-btn px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">30 jours</button>
+          <button type="button" onclick="setAnalyticsPeriod(&#39;trimestre&#39;, this)" class="ana-btn px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm">Trimestre</button>
+          <button type="button" onclick="setAnalyticsPeriod(&#39;2026&#39;, this)" class="ana-btn px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm">2026</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-xl">
+        <!-- KPIs -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Revenu net</span>
+            <p id="kpi-rev" class="font-headline text-headline-md text-light-primary tabular-nums mt-1">8 420 000 FCFA</p>
+            <span class="font-label text-label-sm text-success">+14,2 %</span>
+          </article>
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Taux de conversion</span>
+            <p id="kpi-conv" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">3,4 %</p>
+            <span class="font-label text-label-sm text-success">+0,5 pt</span>
+          </article>
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Part Mobile Money</span>
+            <p id="kpi-momo" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">74 %</p>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Wave &amp; Orange Money</span>
+          </article>
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Clients récurrents</span>
+            <p id="kpi-ret" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">41 %</p>
+            <span class="font-label text-label-sm text-success">+4,1 %</span>
+          </article>
+        </section>
+
+        <!-- Diagramme circulaire évolutif (Zones & Canaux) + Évolution des ventes -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <section class="lg:col-span-6 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Répartition géographique</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Commandes par zone de livraison</p>
+              </div>
+              <span id="geo-badge" class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">30 jours</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+              <div class="sm:col-span-5 flex items-center justify-center relative">
+                <svg viewBox="0 0 180 180" class="w-44 h-44 -rotate-90" role="img" aria-label="Diagramme circulaire des zones de livraison">
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#EBE1D5" stroke-width="22" style="transform-box: fill-box; transform-origin: center;"></circle>
+                  <circle id="geo-abidjan" cx="90" cy="90" r="66" fill="none" stroke="#254B43" stroke-width="22" stroke-dasharray="265 415" stroke-dashoffset="0" style="transform-box: fill-box; transform-origin: center; transition: stroke-dasharray 300ms ease-out, stroke-dashoffset 300ms ease-out;"></circle>
+                  <circle id="geo-regions" cx="90" cy="90" r="66" fill="none" stroke="#E86B83" stroke-width="22" stroke-dasharray="75 415" stroke-dashoffset="-265" style="transform-box: fill-box; transform-origin: center; transition: stroke-dasharray 300ms ease-out, stroke-dashoffset 300ms ease-out;"></circle>
+                  <circle id="geo-intl" cx="90" cy="90" r="66" fill="none" stroke="#8B5CF6" stroke-width="22" stroke-dasharray="50 415" stroke-dashoffset="-340" style="transform-box: fill-box; transform-origin: center; transition: stroke-dasharray 300ms ease-out, stroke-dashoffset 300ms ease-out;"></circle>
+                  <circle id="geo-retrait" cx="90" cy="90" r="66" fill="none" stroke="#F4B942" stroke-width="22" stroke-dasharray="25 415" stroke-dashoffset="-390" style="transform-box: fill-box; transform-origin: center; transition: stroke-dasharray 300ms ease-out, stroke-dashoffset 300ms ease-out;"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                  <span id="geo-total-orders" class="font-headline text-title-lg text-light-on-surface tabular-nums">181</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">commandes</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-7 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between p-2 rounded-md bg-light-surface-container-low">
+                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-vert-profond"></span><span class="font-label text-label-sm">Abidjan</span></div>
+                  <span id="pct-abidjan" class="font-label text-label-sm tabular-nums">64 %</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-md bg-light-surface-container-low">
+                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-rose-loulou"></span><span class="font-label text-label-sm">Intérieur CI</span></div>
+                  <span id="pct-regions" class="font-label text-label-sm tabular-nums">18 %</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-md bg-light-surface-container-low">
+                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-violet-loulou"></span><span class="font-label text-label-sm">International (DHL)</span></div>
+                  <span id="pct-intl" class="font-label text-label-sm tabular-nums">12 %</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-md bg-light-surface-container-low">
+                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-or-loulou"></span><span class="font-label text-label-sm">Retrait atelier</span></div>
+                  <span id="pct-retrait" class="font-label text-label-sm tabular-nums">6 %</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lg:col-span-6 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Évolution des ventes (FCFA)</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Juin – Déc. 2026</span>
+            </div>
+            <div class="grid grid-cols-7 gap-gutter-sm items-end h-48 pt-gutter-md">
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-full rounded-t-md bg-light-primary-container h-20"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Juin</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-full rounded-t-md bg-light-primary-container h-24"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Juil.</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-full rounded-t-md bg-light-primary-container h-28"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Août</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-full rounded-t-md bg-light-primary-container h-24"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Sept.</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-full rounded-t-md bg-light-primary-container h-32"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Oct.</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-full rounded-t-md bg-light-primary-container h-36"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Nov.</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-full rounded-t-md bg-light-primary h-40"></div>
+                <span class="font-label text-label-sm text-light-primary">Déc.</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Ventes par rayon -->
+        <section class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Performance par rayon</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm"><span>Vêtements</span><span class="tabular-nums">34 %</span></div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container"><div class="h-2.5 rounded-full bg-light-primary w-1/3"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm"><span>Sacs &amp; Maroquinerie</span><span class="tabular-nums">26 %</span></div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container"><div class="h-2.5 rounded-full bg-rose-loulou w-1/4"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm"><span>Beauté &amp; Soins</span><span class="tabular-nums">21 %</span></div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container"><div class="h-2.5 rounded-full bg-violet-loulou w-1/5"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm"><span>Maison &amp; Enfants</span><span class="tabular-nums">19 %</span></div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container"><div class="h-2.5 rounded-full bg-or-loulou w-1/6"></div></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    const anaData = {
+      '7j': { badge: '7 jours', rev: '2 180 000 FCFA', conv: '3,6 %', momo: '77 %', ret: '43 %', orders: '48', segs: [68, 16, 10, 6] },
+      '30j': { badge: '30 jours', rev: '8 420 000 FCFA', conv: '3,4 %', momo: '74 %', ret: '41 %', orders: '181', segs: [64, 18, 12, 6] },
+      'trimestre': { badge: 'Trimestre', rev: '22 600 000 FCFA', conv: '3,2 %', momo: '72 %', ret: '39 %', orders: '492', segs: [60, 20, 14, 6] },
+      '2026': { badge: 'Année 2026', rev: '64 800 000 FCFA', conv: '3,1 %', momo: '70 %', ret: '38 %', orders: '1 410', segs: [58, 21, 15, 6] }
+    };
+
+    function setAnalyticsPeriod(p, btn) {
+      const d = anaData[p];
+      const circ = 414.69;
+      document.getElementById('geo-badge').textContent = d.badge;
+      document.getElementById('kpi-rev').textContent = d.rev;
+      document.getElementById('kpi-conv').textContent = d.conv;
+      document.getElementById('kpi-momo').textContent = d.momo;
+      document.getElementById('kpi-ret').textContent = d.ret;
+      document.getElementById('geo-total-orders').textContent = d.orders;
+
+      const ids = ['abidjan', 'regions', 'intl', 'retrait'];
+      let offset = 0;
+      ids.forEach((id, i) => {
+        const len = (d.segs[i] / 100) * circ;
+        const el = document.getElementById('geo-' + id);
+        el.setAttribute('stroke-dasharray', len.toFixed(1) + ' ' + circ.toFixed(1));
+        el.setAttribute('stroke-dashoffset', (-offset).toFixed(1));
+        offset += len;
+        document.getElementById('pct-' + id).textContent = d.segs[i] + ' %';
+      });
+
+      document.querySelectorAll('.ana-btn').forEach(b => {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary');
+        b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+      });
+      btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+      btn.classList.add('bg-light-primary', 'text-light-on-primary');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catégories — Chez LouLou</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'vert-profond': '#254B43',
+        'rose-loulou': '#E86B83',
+        'violet-loulou': '#8B5CF6',
+        'or-loulou': '#F4B942',
+        'creme-loulou': '#FFF4E8',
+        'success': '#1B6B4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4E3',
+        'on-success-container': '#0B3B27',
+        'warning': '#8A5300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#3D2200',
+        'light-primary': '#254B43',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2EBE0',
+        'light-on-primary-container': '#0E372F',
+        'light-secondary': '#A43750',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9DD',
+        'light-on-secondary-container': '#660224',
+        'light-tertiary': '#5516BE',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E9DDFF',
+        'light-on-tertiary-container': '#23005C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#FFF4E8',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#FFF4E8',
+        'light-surface-dim': '#EBE1D5',
+        'light-surface-bright': '#FFF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAEFE3',
+        'light-surface-container': '#F5E8DA',
+        'light-surface-container-high': '#EBE1D5',
+        'light-surface-container-highest': '#E2D7CA',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#DCE4E1',
+        'light-on-surface-variant': '#414846',
+        'light-outline': '#717976',
+        'light-outline-variant': '#C0C8C5',
+        'light-inverse-surface': '#254B43',
+        'light-inverse-on-surface': '#FFF4E8',
+        'light-inverse-primary': '#A6CFC4',
+        'dark-primary': '#A6CFC4',
+        'dark-on-primary': '#0E372F',
+        'dark-primary-container': '#254B43',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB2BD',
+        'dark-on-secondary': '#660224',
+        'dark-secondary-container': '#851F39',
+        'dark-on-secondary-container': '#FFD9DD',
+        'dark-tertiary': '#D0BCFF',
+        'dark-on-tertiary': '#23005C',
+        'dark-tertiary-container': '#5516BE',
+        'dark-on-tertiary-container': '#E9DDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121716',
+        'dark-on-background': '#F1EFEA',
+        'dark-surface': '#121716',
+        'dark-surface-dim': '#0E1211',
+        'dark-surface-bright': '#2A3230',
+        'dark-surface-container-lowest': '#0C100F',
+        'dark-surface-container-low': '#181E1C',
+        'dark-surface-container': '#1E2624',
+        'dark-surface-container-high': '#27312E',
+        'dark-surface-container-highest': '#323D3A',
+        'dark-on-surface': '#F1EFEA',
+        'dark-surface-variant': '#414846',
+        'dark-on-surface-variant': '#C0C8C5',
+        'dark-outline': '#8B928F',
+        'dark-outline-variant': '#414846',
+        'dark-inverse-surface': '#FFF4E8',
+        'dark-inverse-on-surface': '#1A1C1B',
+        'dark-inverse-primary': '#254B43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barre d'annonce -->
+    <div class="bg-light-primary text-light-on-primary py-2 px-page-margin">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+        <p class="font-label text-label-sm" data-design-text-token="label-sm">
+          Livraison express le jour même à Abidjan · Expédition internationale disponible
+        </p>
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Wave · Orange Money · MTN · Carte</span>
+          <span class="font-mono text-mono-md px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container" data-design-text-token="mono-md">CI · FCFA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- En-tête principal -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#accueil" class="flex items-center gap-gutter-sm shrink-0">
+            <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-display text-title-lg" aria-hidden="true">L</span>
+            <span class="font-display text-headline-md text-light-primary" data-design-text-token="headline-md">Chez LouLou</span>
+          </a>
+
+          <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-gutter-lg">
+            <a href="#accueil" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change pb-1" data-design-text-token="label-lg">Accueil</a>
+            <a href="#catalogue" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change pb-1" data-design-text-token="label-lg">Catalogue</a>
+            <a href="#categories" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1" data-design-text-token="label-lg">Catégories</a>
+            <a href="#nouveautes" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change pb-1" data-design-text-token="label-lg">Nouveautés</a>
+          </nav>
+        </div>
+
+        <div class="flex-1 max-w-md hidden md:block">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center">
+            <span class="sr-only">Rechercher un article</span>
+            <span class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Sac, robe, sérum, déco..." class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low pl-11 pr-gutter-md py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mon compte client" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-primary-container hover:text-light-on-primary-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mes favoris" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container hover:text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+          </button>
+          <button type="button" aria-label="Ouvrir le panier (3 articles)" class="relative inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span class="hidden sm:inline" data-design-text-token="label-lg">Panier</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+        <div class="flex flex-col gap-gutter-xs max-w-prose">
+          <nav aria-label="Fil d&#39;Ariane" class="flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+            <a href="#accueil" class="hover:text-light-primary">Accueil</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-light-on-surface">Catégories</span>
+          </nav>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Tous nos univers</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Explorez chaque rayon de la boutique Chez LouLou : des créations sélectionnées pour le style, la maison et toute la famille.
+          </p>
+        </div>
+
+        <!-- Grille 3 colonnes des 6 univers -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- 1 Sacs -->
+          <article class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAxle7Na5WuOh9653yZ6cEYrUuwXbsJ2BPoE0QnFAQ8fLeUYqKfZhiAQFU27ht-6pvR-pzckSjj884411kxhe6eYWhSc3JuSwt6CafPkj_jOu0W30mtlrH9fWFGJOtsSzXJ3wRmlwslfihRlRu5Zqx_O4uOj8zzRCQqDxAqh22iXEYDyOPU76PBVQdWwa7DN8LA63L-ET65zza8oM5wLfpAEDgmnDRa8OhmYaOJWA_-mWukcLkMwgt" alt="Univers Sacs et Maroquinerie" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sacs &amp; Maroquinerie</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">64</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Cabas tressés, sacs à main structurés, pochettes de soirée et sacs de voyage.
+                </p>
+              </div>
+              <a href="#catalogue-sacs" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+                <span data-design-text-token="label-lg">Découvrir le rayon</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2 Vêtements -->
+          <article class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxvJsjbIWc4ORfTojuWQtLlTl8-XWprDx4Z7QRWXk_HVj6C3WKXz0ZbGUGzzNu1Ypof913VfPKJKGUiyrrF0qcYc5aw37UyT5VASFbvbSEAFONqZBm1s6Vf80YntCbm63fmPI73HwP3tPu-bxWKyavzm6vuYWbuLDIuclLbEzWNxtITg3gj8K_oW68MufCqvBdrje0RnFWpiIoW3tk1JpQxnk6zhEoUlp2JqVgA1D8QUS1McV4deUU" alt="Univers Vêtements" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Vêtements</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">124</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Robes fluides en lin, ensembles contemporains, chemises légères et tenues de cérémonie.
+                </p>
+              </div>
+              <a href="#catalogue-vetements" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+                <span data-design-text-token="label-lg">Découvrir le rayon</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3 Beauté -->
+          <article class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBG9l_dU7tICF0uCLSLtALRKg9qAwx41BRdv14MVbkYskNraRoJmRRYeZ-zoY4W-IPajT25FMekPT0qRylU6sz-GFBtskXh1NA7RWTm5QKCLheHydMVuLEZqNjPWqkIBnXoNXldoM1pfjPpl5IQhgS6BAM-Qr9fg4sCI-aTVP_ZA4hxQgApXSppw9lNoeaCQXMhMD1hnKlcWc3Y5FdVVBo1UZaqV_AF-ca4VHQOt0Dbsc2rpBcfRG_6nDIYjg" alt="Univers Produits de beauté" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Produits de beauté</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm tabular-nums">86</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Sérums botaniques, baumes au karité pur, soins capillaires et fragrances solaires.
+                </p>
+              </div>
+              <a href="#catalogue-beaute" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+                <span data-design-text-token="label-lg">Découvrir le rayon</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4 Maison -->
+          <article class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDb-l21N0gn-Ztc_uuGOTPS548ij-6Q8F9JhDGCXNPLgECcLptsTxXPBW4kDaMlLs6Vu37r3BB2QhP17-az3ArUdEH8bF9FGdLviUx8p95XlGTD01Ps1zef640NV94dKiY357Gzo1_CpC186Yn4qfMGEiNisTmS_AaQ5ezD2TbPGMba4UkUD_lPC-4P7OjMVISg7ocPfwikPF4-5EE309I1x7hrq4pRYykVR6u1vJ6aDOaKpDl9J-wcdGA" alt="Univers Articles pour la maison" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Articles pour la maison</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">52</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Vases en céramique artisanale, bougies parfumées, linge de table et vannerie.
+                </p>
+              </div>
+              <a href="#catalogue-maison" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+                <span data-design-text-token="label-lg">Découvrir le rayon</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5 Enfants -->
+          <article class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjfCjfCi_tlvuxhA7inrQpFwieVaw_HQr8zeRK7iKpASxVDVsxcw6GM9hJUpdEHwmq3tnTlagaHyRUqkrIb_PNK_RXa_NuzwcYN_5TuRFLRpH1LuiB7tDCu83A3s-HZRb46Md8xwFn76dsQuPAIED7hlBImZPvjcyC01GMFl8j_69r8IWfdf5kZ6vD14-HmFw-4GNgxC9RAH6Asa3CxkKQiphk4MZtMrpK295hC_uyZHiz5O0zYSPU5J2D7VV2Kw" alt="Univers Produits pour enfants" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Produits pour enfants</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">48</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Vêtements doux en coton bio, jouets d&#39;éveil en bois et coffrets naissance.
+                </p>
+              </div>
+              <a href="#catalogue-enfants" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+                <span data-design-text-token="label-lg">Découvrir le rayon</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 6 Accessoires -->
+          <article class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdH79mWiiv4wQTKvF104GF5437RThVoeaodAyFhdy8tURU4d94gv9Ia_mjNTdqS5O7tAe-ER9l2mUxMkFIMMg9JzOziaprRiVgxEaM_Qa139J17ysvLD-lSC8w-XESXaW5Tv-JJDSd4Vmz66k8qAKbyXM1ZTcZOVsTR8U53L8NyKIoZ79dhcTSAYpRVSTu5H3hayf52BMH1SzG0dAA8yMm2PFHpmKHottpKydhyVzJzFxJ5m5E-pXLn3Y2lTkZfHyA" alt="Univers Accessoires" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Accessoires</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm tabular-nums">75</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Bijoux dorés, foulards en soie, lunettes de soleil et sandales en cuir.
+                </p>
+              </div>
+              <a href="#catalogue-accessoires" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+                <span data-design-text-token="label-lg">Découvrir le rayon</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-light-primary text-light-on-primary py-section px-page-margin mt-gutter-xl">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-display text-headline-md" data-design-text-token="headline-md">Chez LouLou</span>
+          <p class="font-body text-body-md opacity-90" data-design-text-token="body-md">
+            Boutique e-commerce multi-catégories née à Abidjan, ouverte sur le monde.
+          </p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h4 class="font-label text-label-lg mb-gutter-xs" data-design-text-token="label-lg">Boutique</h4>
+          <a href="#catalogue" class="font-body text-body-md opacity-90 hover:underline">Catalogue général</a>
+          <a href="#categories" class="font-body text-body-md opacity-90 hover:underline">Sacs &amp; Vêtements</a>
+          <a href="#beaute" class="font-body text-body-md opacity-90 hover:underline">Beauté &amp; Maison</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h4 class="font-label text-label-lg mb-gutter-xs" data-design-text-token="label-lg">Service client</h4>
+          <a href="#suivi" class="font-body text-body-md opacity-90 hover:underline">Suivre ma commande</a>
+          <a href="#compte" class="font-body text-body-md opacity-90 hover:underline">Espace client</a>
+          <a href="#retours" class="font-body text-body-md opacity-90 hover:underline">Livraison &amp; retours</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h4 class="font-label text-label-lg mb-gutter-xs" data-design-text-token="label-lg">Paiements acceptés</h4>
+          <p class="font-body text-body-md opacity-90" data-design-text-token="body-md">Wave · Orange Money · MTN · Visa · Mastercard</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
