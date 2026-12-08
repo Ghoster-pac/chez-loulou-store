@@ -1,0 +1,2 @@
+-- Fichier de seed local Supabase (Chez LouLou).
+-- À compléter après la création du schéma métier initial.
