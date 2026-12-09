@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff4e8;
+  --foreground: #1a1c1b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Couleurs identitaires Chez LouLou */
+  --color-vert-profond: #254b43;
+  --color-rose-loulou: #e86b83;
+  --color-violet-loulou: #8b5cf6;
+  --color-or-loulou: #f4b942;
+  --color-creme-loulou: #fff4e8;
+
+  /* États sémantiques */
+  --color-success: #1b6b4a;
+  --color-on-success: #ffffff;
+  --color-success-container: #d2f4e3;
+  --color-on-success-container: #0b3b27;
+  --color-warning: #8a5300;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #ffe8c2;
+  --color-on-warning-container: #3d2200;
+
+  /* Thème clair (système validé) */
+  --color-light-primary: #254b43;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #c2ebe0;
+  --color-light-on-primary-container: #0e372f;
+  --color-light-secondary: #a43750;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #ffd9dd;
+  --color-light-on-secondary-container: #660224;
+  --color-light-tertiary: #5516be;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #e9ddff;
+  --color-light-on-tertiary-container: #23005c;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #690005;
+  --color-light-background: #fff4e8;
+  --color-light-on-background: #1a1c1b;
+  --color-light-surface: #fff4e8;
+  --color-light-surface-dim: #ebe1d5;
+  --color-light-surface-bright: #fff9f2;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #faefe3;
+  --color-light-surface-container: #f5e8da;
+  --color-light-surface-container-high: #ebe1d5;
+  --color-light-surface-container-highest: #e2d7ca;
+  --color-light-on-surface: #1a1c1b;
+  --color-light-surface-variant: #dce4e1;
+  --color-light-on-surface-variant: #414846;
+  --color-light-outline: #717976;
+  --color-light-outline-variant: #c0c8c5;
+  --color-light-inverse-surface: #254b43;
+  --color-light-inverse-on-surface: #fff4e8;
+  --color-light-inverse-primary: #a6cfc4;
+
+  /* Typographie */
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-headline: var(--font-playfair), Georgia, serif;
+  --font-title: var(--font-raleway), system-ui, sans-serif;
+  --font-body: var(--font-raleway), system-ui, sans-serif;
+  --font-label: var(--font-raleway), system-ui, sans-serif;
+  --font-sans: var(--font-raleway), system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro), ui-monospace, monospace;
+
+  /* Échelle typographique */
+  --text-display-lg: 3rem;
+  --text-display-lg--line-height: 3.375rem;
+  --text-display-lg--letter-spacing: -0.03125rem;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.015625rem;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.625rem;
+  --text-headline-lg--letter-spacing: -0.015625rem;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 1.625rem;
+  --text-headline-lg-mobile--line-height: 2rem;
+  --text-headline-lg-mobile--letter-spacing: 0rem;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--letter-spacing: 0rem;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-lg--letter-spacing: 0rem;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--letter-spacing: 0.00625rem;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-lg--letter-spacing: 0rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--letter-spacing: 0.00625rem;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.015625rem;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.025rem;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 0.8125rem;
+  --text-mono-md--line-height: 1.125rem;
+  --text-mono-md--letter-spacing: 0rem;
+  --text-mono-md--font-weight: 500;
+
+  /* Espacements */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Rayons de bordure */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-light-surface);
+  color: var(--color-light-on-surface);
+  font-family: var(--font-body);
+}
+
+/* Focus accessible uniforme */
+:focus-visible {
+  outline: 2px solid #254b43;
+  outline-offset: 2px;
+}
+
+/* Transitions conformes au système de mouvement */
+.transition-state-change {
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.transition-surface-enter {
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

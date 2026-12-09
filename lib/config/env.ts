@@ -17,13 +17,25 @@ function normalizeEnvValue(value: string | undefined): string {
   return value?.trim() ?? "";
 }
 
+/**
+ * Reads the publishable (browser-safe) Supabase key.
+ * Supabase renamed `anon` keys to publishable keys (`sb_publishable_...`);
+ * the legacy variable is still accepted for existing deployments.
+ */
+function readSupabasePublicKey(): string {
+  return (
+    normalizeEnvValue(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) ||
+    normalizeEnvValue(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
+  );
+}
+
 /** Returns public runtime configuration safe for client and server usage. */
 export function getPublicEnv(): PublicEnvConfig {
   return {
     appName: normalizeEnvValue(process.env.NEXT_PUBLIC_APP_NAME) || DEFAULT_APP_NAME,
     appUrl: normalizeEnvValue(process.env.NEXT_PUBLIC_APP_URL) || DEFAULT_APP_URL,
     supabaseUrl: normalizeEnvValue(process.env.NEXT_PUBLIC_SUPABASE_URL),
-    supabaseAnonKey: normalizeEnvValue(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
+    supabaseAnonKey: readSupabasePublicKey(),
   };
 }
 
@@ -36,7 +48,8 @@ export function isSupabaseConfigured(): boolean {
 
   return (
     !supabaseUrl.includes("your-project-ref") &&
-    !supabaseAnonKey.includes("your-supabase-anon-key")
+    !supabaseAnonKey.includes("your-supabase-anon-key") &&
+    !supabaseAnonKey.includes("sb_publishable_xxx")
   );
 }
 
@@ -49,23 +62,38 @@ export function requireSupabasePublicEnv(): {
 
   if (!supabaseUrl || !supabaseAnonKey) {
     throw new Error(
-      "Missing Supabase public configuration: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+      "Missing Supabase public configuration: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
     );
   }
 
   return { supabaseUrl, supabaseAnonKey };
 }
 
-/** Reads the server-only Supabase service role key; throws if called in the browser or unset. */
-export function getSupabaseServiceRoleKey(): string {
+/**
+ * Reads the server-only Supabase secret key (formerly `service_role`).
+ * Throws in the browser or when unset. Never place this value in a
+ * NEXT_PUBLIC_ variable and never commit it.
+ */
+export function getSupabaseSecretKey(): string {
   if (typeof window !== "undefined") {
-    throw new Error("SUPABASE_SERVICE_ROLE_KEY must never be accessed in browser code.");
+    throw new Error("The Supabase secret key must never be accessed in browser code.");
   }
 
-  const key = normalizeEnvValue(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  const key =
+    normalizeEnvValue(process.env.SUPABASE_SECRET_KEY) ||
+    normalizeEnvValue(process.env.SUPABASE_SERVICE_ROLE_KEY);
+
   if (!key) {
-    throw new Error("Missing server configuration: SUPABASE_SERVICE_ROLE_KEY is not set.");
+    throw new Error("Missing server configuration: SUPABASE_SECRET_KEY is not set.");
   }
 
   return key;
+}
+
+/**
+ * @deprecated Use `getSupabaseSecretKey`. Kept for compatibility with code
+ * written before Supabase renamed service-role keys to secret keys.
+ */
+export function getSupabaseServiceRoleKey(): string {
+  return getSupabaseSecretKey();
 }

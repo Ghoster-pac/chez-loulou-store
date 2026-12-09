@@ -4,13 +4,20 @@ project_id = "chez-loulou-store"
 [api]
 enabled = true
 port = 54321
-schemas = ["public", "graphql_public"]
+# Seul le schéma public est exposé par PostgREST. Le schéma private contient
+# les helpers RLS et ne doit jamais être listé ici.
+schemas = ["public"]
 extra_search_path = ["public", "extensions"]
 max_rows = 1000
 
 [db]
 port = 54322
-major_version = 15
+# Le projet hébergé tourne sur PostgreSQL 17.
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
 
 [studio]
 enabled = true

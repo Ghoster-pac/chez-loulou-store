@@ -111,8 +111,13 @@ Renseignez ensuite vos identifiants Supabase locaux ou distants dans `.env.local
 | `NEXT_PUBLIC_DEFAULT_CURRENCY` | Publique | Devise par défaut (`XOF`) |
 | `NEXT_PUBLIC_DEFAULT_LOCALE` | Publique | Locale par défaut (`fr-CI`) |
 | `NEXT_PUBLIC_SUPABASE_URL` | Publique | URL du projet Supabase |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Publique | Clé publique `anon` Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Serveur uniquement** | Clé privilégiée (ne **jamais** exposer côté client ni commiter) |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publique | Clé publishable `sb_publishable_...` (ex-`anon`) |
+| `SUPABASE_SECRET_KEY` | **Serveur uniquement** | Clé secrète `sb_secret_...` (ne **jamais** exposer côté client ni commiter) |
+
+> Les anciennes variables `NEXT_PUBLIC_SUPABASE_ANON_KEY` et
+> `SUPABASE_SERVICE_ROLE_KEY` restent acceptées en secours. Voir
+> `docs/database/README.md` pour le modèle de données, le RLS et le bootstrap
+> administrateur.
 
 ### 4. Scripts Disponibles
 
@@ -125,7 +130,59 @@ Renseignez ensuite vos identifiants Supabase locaux ou distants dans `.env.local
 | Typecheck | `npm run typecheck` | Vérifie le typage TypeScript strict (`tsc --noEmit`) |
 | Tests (watch) | `npm run test` | Lance Vitest en mode interactif |
 | Tests (CI) | `npm run test:run` | Exécute la suite de tests une seule fois |
+| Tests base de données | `npm run test:db` | Rejoue migrations + seed et vérifie RLS/RPC sous PGlite |
+| Bootstrap admin | `npm run bootstrap:admin -- admin@exemple.com` | Promeut le **premier** administrateur via `service_role` |
 | Validation complète | `npm run validate` | Enchaîne `lint`, `typecheck`, `test:run` et `build` |
+
+---
+
+## Authentification & rôles
+
+### Parcours client
+
+| Route | Rôle |
+| :--- | :--- |
+| `/signup` | Inscription e-mail/mot de passe + confirmation par e-mail |
+| `/login` | Connexion, redirection interne validée (`next`) |
+| `/forgot-password` | Demande de réinitialisation (message non énumérant) |
+| `/reset-password` | Définition du nouveau mot de passe après récupération |
+| `/auth/callback` | Échange PKCE (`code`) ou `token_hash` côté serveur |
+| `/compte` | Tableau de bord protégé (profil, adresses, commandes) |
+| `/compte/profil` | Modification des informations personnelles |
+| `/compte/adresses` | CRUD des adresses de livraison |
+| `/compte/commandes` | Historique des commandes du client |
+| `/acces-refuse` | Refus d'accès administrateur |
+
+### Administration
+
+- Une **seule** procédure de bootstrap : `npm run bootstrap:admin -- <email>`
+  (fonction SQL `public.bootstrap_first_admin`, `service_role` uniquement).
+- Aucun formulaire public d'inscription administrateur, aucun rôle envoyé par
+  le navigateur.
+- `/admin` est protégé côté serveur : `auth.getUser()` puis lecture du rôle
+  **uniquement** dans `public.profiles.role`, avec contrôle `is_active`.
+- Chaque Server Action sensible re-vérifie le rôle ; les RPC SQL
+  (`admin_update_order_status`, `admin_review_payment`,
+  `admin_set_user_active`, etc.) refont le contrôle via `private.is_admin()`.
+- RLS et vues filtrées (`my_orders`, `admin_orders`) assurent la défense en
+  profondeur : aucune écriture client directe sur `orders`/`payments`.
+
+### Sessions et secrets
+
+- Sessions Supabase rafraîchies par `proxy.ts` (`@supabase/ssr`).
+- `auth.getUser()` est utilisé côté serveur (jamais `getSession()` pour
+  autoriser une action).
+- Les mots de passe ne transitent que vers Supabase Auth : aucun stockage en
+  clair applicatif.
+- `SUPABASE_SECRET_KEY` reste strictement serveur ; ne jamais la préfixer
+  `NEXT_PUBLIC_` ni la commiter.
+
+### Tests
+
+```bash
+npm run test:run   # validation, redirections sûres, autorisation, service
+npm run test:db    # RLS, vues, RPC, privilèges du bootstrap admin
+```
 
 ---
 
